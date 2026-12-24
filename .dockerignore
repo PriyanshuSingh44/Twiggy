@@ -1,0 +1,11 @@
+.git
+.codex
+.serena
+.repomemory_db
+Twiggy-Genie-source.zip
+.env
+.venv
+*.db*
+**/__pycache__
+.*_cache
+.streamlit/secrets.toml

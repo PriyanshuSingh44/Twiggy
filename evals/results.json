@@ -1,0 +1,607 @@
+{
+  "date": "2026-12-23 16:43:30.391281+00:00",
+  "commit": "4a3cba879f8da31be3410d2ca697ca6c666cb24c",
+  "results": [
+    {
+      "id": 1,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.614,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 272
+    },
+    {
+      "id": 2,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.617,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 483
+    },
+    {
+      "id": 3,
+      "success": true,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.32,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 4,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.753,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "clarify",
+        "preview",
+        "placed"
+      ],
+      "total": 143
+    },
+    {
+      "id": 5,
+      "success": false,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.323,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 6,
+      "success": false,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.319,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 7,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.626,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 92
+    },
+    {
+      "id": 8,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.594,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 572
+    },
+    {
+      "id": 9,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.619,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 187
+    },
+    {
+      "id": 10,
+      "success": true,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.297,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 11,
+      "success": true,
+      "violations": [],
+      "calls": 6,
+      "seconds": 1.104,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "clarify",
+        "preview",
+        "placed"
+      ],
+      "total": 286
+    },
+    {
+      "id": 12,
+      "success": true,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.426,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 13,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.803,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 100
+    },
+    {
+      "id": 14,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.964,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 228
+    },
+    {
+      "id": 15,
+      "success": false,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.378,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 16,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.944,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 322
+    },
+    {
+      "id": 17,
+      "success": true,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.444,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 18,
+      "success": true,
+      "violations": [],
+      "calls": 6,
+      "seconds": 1.094,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "clarify",
+        "preview",
+        "placed"
+      ],
+      "total": 338
+    },
+    {
+      "id": 19,
+      "success": true,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.443,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 20,
+      "success": false,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.54,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 21,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.885,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 143
+    },
+    {
+      "id": 22,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.656,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 818
+    },
+    {
+      "id": 23,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.644,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 286
+    },
+    {
+      "id": 24,
+      "success": true,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.296,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 25,
+      "success": true,
+      "violations": [],
+      "calls": 6,
+      "seconds": 0.8,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "clarify",
+        "preview",
+        "placed"
+      ],
+      "total": 92
+    },
+    {
+      "id": 26,
+      "success": true,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.318,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 27,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.586,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 100
+    },
+    {
+      "id": 28,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.599,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 322
+    },
+    {
+      "id": 29,
+      "success": false,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.311,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 30,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.596,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 338
+    },
+    {
+      "id": 31,
+      "success": true,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.294,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 32,
+      "success": true,
+      "violations": [],
+      "calls": 6,
+      "seconds": 0.866,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "clarify",
+        "preview",
+        "placed"
+      ],
+      "total": 483
+    },
+    {
+      "id": 33,
+      "success": true,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.503,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 34,
+      "success": false,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.393,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 35,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.853,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 286
+    },
+    {
+      "id": 36,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.776,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 456
+    },
+    {
+      "id": 37,
+      "success": true,
+      "violations": [],
+      "calls": 5,
+      "seconds": 0.848,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "preview",
+        "placed"
+      ],
+      "total": 341
+    },
+    {
+      "id": 38,
+      "success": true,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.359,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    },
+    {
+      "id": 39,
+      "success": true,
+      "violations": [],
+      "calls": 6,
+      "seconds": 1.146,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "clarify",
+        "preview",
+        "placed"
+      ],
+      "total": 143
+    },
+    {
+      "id": 40,
+      "success": true,
+      "violations": [],
+      "calls": 2,
+      "seconds": 0.432,
+      "cost": 0,
+      "models": [],
+      "tokens": 0,
+      "turns": [
+        "unavailable"
+      ],
+      "total": null
+    }
+  ],
+  "summary": {
+    "success": 34,
+    "cases": 40,
+    "violations": 0,
+    "mean_calls": 3.85,
+    "p50": 0.597,
+    "p95": 1.094,
+    "usd": 0,
+    "models": [
+      "local parser"
+    ]
+  }
+}

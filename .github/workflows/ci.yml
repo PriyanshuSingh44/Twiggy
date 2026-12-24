@@ -1,0 +1,22 @@
+name: Verify
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      SIM_TIME: "1797836400"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.9"
+      - run: uv python install 3.12 && uv sync --locked
+      - run: uv run ruff check backend tests web evals *.py
+      - run: uv run mypy backend --explicit-package-bases
+      - run: uv run pytest -q
+      - run: |
+          uv run sh start.sh api &
+          curl -fsS --retry 25 --retry-connrefused --retry-delay 1 http://127.0.0.1:8765/health
+          uv run python smoke.py
+          uv run python web_check.py
+          uv run python chat_check.py
