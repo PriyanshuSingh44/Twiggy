@@ -6,7 +6,7 @@ from collections import Counter
 from sqlalchemy import select
 
 from .. import db as m
-from ..guardrails import eta, opened, reason, tighten
+from ..guardrails import distance_km, eta, opened, reason, tighten
 
 
 def clock():
@@ -67,6 +67,8 @@ def run(user, name, **args):
         if name in ("search_restaurants", "get_menu"):
             menu = name == "get_menu"
             result = []
+            excluded: Counter[str] = Counter()
+            words = (args.get("query") or "").lower().split()
             for rid, r in sorted(rs.items()):
                 if menu and rid != args["restaurant_id"]:
                     continue
@@ -80,6 +82,12 @@ def run(user, name, **args):
                     why = reason(d, p)
                     if why:
                         hidden[why] += 1
+                        if (
+                            words
+                            and all(w in d["name"].lower().split() for w in words)
+                            and opened(r, now)
+                        ):
+                            excluded[why] += 1
                         continue
                     minutes = eta(r, p, d["prep_minutes"])
                     if args.get("veg_only") and d["veg_type"] != "veg":
@@ -95,7 +103,6 @@ def run(user, name, **args):
                         continue
                     if d["spice_level"] < (args.get("spice") or 0):
                         continue
-                    words = (args.get("query") or "").lower().split()
                     if not any(
                         all(w in field.lower() for w in words)
                         for field in (r["name"], r["cuisine"], d["name"])
@@ -104,6 +111,7 @@ def run(user, name, **args):
                     matches.append(dict(d, eta_minutes=minutes))
                 obj = dict(
                     restaurant_id=rid,
+                    distance_km=distance_km(r, p),
                     name=r["name"],
                     rating=r["rating"],
                     cuisine=r["cuisine"],
@@ -117,7 +125,9 @@ def run(user, name, **args):
                     return obj
                 if matches:
                     result.append(obj)
-            return error("NOT_FOUND") if menu else dict(restaurants=result)
+            if menu:
+                return error("NOT_FOUND")
+            return dict(restaurants=result, hidden_reasons=dict(excluded))
         cart = one(m.carts, user_id=user)
         table = m.items
 
@@ -137,6 +147,35 @@ def run(user, name, **args):
 
         rid = cart.restaurant_id
         if name == "add_to_cart":
+            extra = args.get("additional_ids") or []
+            combine = args.get("combine_restaurants", False)
+            if extra and (not combine or args["mode"] != "add" or len(extra) > 499):
+                return error("INVALID_SELECTION")
+            if combine and args["replace_cart"]:
+                return error("INVALID_SELECTION")
+            existing = {i["id"]: i["quantity"] for i in lines()}
+            batch = {}
+            if extra:
+                if len(set(extra)) != len(extra) or args["dish_id"] in extra:
+                    return error("INVALID_SELECTION")
+                for item in db.execute(m.dishes.select().where(m.dishes.c.id.in_(extra))):
+                    if item.restaurant_id not in rs:
+                        return error("NOT_FOUND")
+                    if why := reason(item.data, p):
+                        return error(why, "This selection conflicts with your food preferences.")
+                    if not opened(rs[item.restaurant_id], now):
+                        return error("CLOSED")
+                    qty = existing.get(item.id, 0) + args["quantity"]
+                    if not 1 <= qty <= 100:
+                        return error("INVALID_QUANTITY")
+                    batch[item.id] = dict(
+                        cart_id=cart.id,
+                        dish_id=item.id,
+                        quantity=qty,
+                        unit_price=item.data["price"],
+                    )
+                if len(batch) != len(extra):
+                    return error("NOT_FOUND")
             row = one(m.dishes, id=args["dish_id"])
             if not row or row.restaurant_id not in rs:
                 return error("NOT_FOUND")
@@ -144,7 +183,7 @@ def run(user, name, **args):
             if args["mode"] == "add":
                 if q <= 0:
                     return error("INVALID_QUANTITY")
-                q += sum(i["quantity"] for i in lines() if i["id"] == row.id)
+                q += existing.get(row.id, 0)
             if not 0 <= q <= 100:
                 return error("INVALID_QUANTITY")
             if q:
@@ -152,7 +191,7 @@ def run(user, name, **args):
                     return error(why, "This dish conflicts with your profile.")
                 if not opened(rs[row.restaurant_id], now):
                     return error("CLOSED")
-                if rid and rid != row.restaurant_id:
+                if existing and row.id not in existing and not combine and rid != row.restaurant_id:
                     if not args["replace_cart"]:
                         return error(
                             "CART_CONFLICT",
@@ -168,8 +207,13 @@ def run(user, name, **args):
                         cart_id=cart.id, dish_id=row.id, quantity=q, unit_price=row.data["price"]
                     )
                 )
-            if not lines():
-                rid = None
+            if batch:
+                db.execute(
+                    table.delete().where(table.c.cart_id == cart.id, table.c.dish_id.in_(extra))
+                )
+                db.execute(table.insert(), list(batch.values()))
+            restaurants_in_cart = {i["restaurant_id"] for i in lines()}
+            rid = next(iter(restaurants_in_cart)) if len(restaurants_in_cart) == 1 else None
             db.execute(
                 m.carts.update()
                 .filter_by(id=cart.id)
@@ -197,7 +241,9 @@ def run(user, name, **args):
             args = c.policy
             p = tighten(p, args["constraints"])
         warnings = [why for i in items if (why := reason(i, p))]
-        if items and (rid not in rs or not opened(rs[rid], now)):
+        if any(
+            i["restaurant_id"] not in rs or not opened(rs[i["restaurant_id"]], now) for i in items
+        ):
             warnings.append("CLOSED")
         if name in ("add_to_cart", "view_cart"):
             return dict(result, warnings=warnings, default_budget=p["default_budget"])
@@ -226,7 +272,7 @@ def run(user, name, **args):
                 ),
                 **result,
             )
-        minutes = eta(rs[rid], p, max(i["prep_minutes"] for i in items))
+        minutes = max(eta(rs[i["restaurant_id"]], p, i["prep_minutes"]) for i in items)
         result.update(address=p["address"], eta_minutes=minutes)
         if not placing:
             cid = m.uid()

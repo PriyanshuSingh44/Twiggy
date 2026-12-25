@@ -77,10 +77,14 @@ def opened(r, now):
     return a <= t < b if a < b else t >= a or t < b
 
 
-def eta(r, p, prep):
+def distance_km(r, p):
     a, b, c, d = map(math.radians, [r["lat"], r["lng"], p["lat"], p["lng"]])
     h = math.sin((a - c) / 2) ** 2 + math.cos(a) * math.cos(c) * math.sin((b - d) / 2) ** 2
-    return math.ceil(prep + 12742 * math.asin(math.sqrt(min(1, h))) * 60 / 24)
+    return 12742 * math.asin(math.sqrt(min(1, h)))
+
+
+def eta(r, p, prep):
+    return math.ceil(prep + distance_km(r, p) * 60 / 24)
 
 
 diets = ["nonveg", "eggetarian", "veg", "jain"]

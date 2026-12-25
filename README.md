@@ -32,7 +32,7 @@ Type in the large box on Chat. The examples are optional. Open the tool trace to
 | “Yes but make it two” | The quantity changes. Approving a higher total leads to a new preview. Only a separate confirmation places the order. |
 | “Track my order” | The status comes from the signed-in user's order. Use the live clock to see it change. |
 | “Mujhe veg dosa dikhao, bina moongfali” | Compare dish cards by restaurant, rating, delivery time and price. Browsing leaves the basket unchanged. |
-| “Cheapest under ₹500” | The follow-up keeps the dish request. Tap **Add** beside a dish or type its name. Genie checks the exact dish again, then shows a preview for confirmation. |
+| “Cheapest under ₹500” | The follow-up keeps the dish request. Tap **Add to basket** or use **Show more options** to search and select multiple dishes. Keep chatting to add more; **Review and place order** shows the total before explicit confirmation. The web basket can combine dishes from different open restaurants. |
 | “Remove it” then “Order my usual” | Genie looks up the most recent non-cancelled order and checks the current menu and profile before review. |
 
 **Why the confirmation ID lives on the server.** The model only proposes search or edit parameters. The commerce service binds each short-lived ID to the user, cart version, contents, address and policy. An edit invalidates the previous preview. The server consumes the ID once in the same transaction as placement.
@@ -89,3 +89,14 @@ The evaluator checks stored orders, item data and totals plus structured dialogu
 ## Limits
 
 The local planner supports food-ordering phrases in English and some Romanized Hindi. OpenRouter is optional and needs a valid key and `GENIE_LOCAL_ONLY=0` for wider language coverage. “My usual” recalls the most recent non-cancelled order and asks which dish to use for multi-item orders. Location defaults to the city centroid without explicit coordinates. Allergy checks depend on catalog declarations. The UI polls status and streams chat events. Voice, group links, real dispatch, payments, a public URL and a walkthrough recording are outside this demo. See [architecture](ARCHITECTURE.md), [data notes](DATA_NOTES.md) and [decisions](DECISIONS.md).
+
+
+### Voice ordering
+
+Open Chat in a browser that supports speech recognition on localhost or HTTPS. Tap the microphone beside Send, allow the microphone, and say “I want dosa”. Tap the microphone again and say “Add the second one” or name a dish. Say “Review my order” to see the total, then “Confirm my order” to place it. Each tap listens for one message. Tap again while listening to cancel. If you have a typed draft, speech appends to it for review. Enter sends and Shift+Enter adds a line. Typing remains available.
+
+Recognition uses Indian English. Your browser may send audio to its speech service. Twiggy receives the final text as a chat message and stores it with the conversation. Voice input uses the same menu, profile, basket, spending approvals and confirmation checks as typed input.
+
+### Let Genie choose the restaurant
+
+Try “Get me rasmalai from the closest restaurant” or reply “the closest one” after browsing. Genie checks open menus and dietary constraints, adds a matching dish and shows the total before asking for confirmation. “Show me nearby options” keeps browsing. Distance uses the stored coordinates or the city restaurant centroid when no coordinates are set. Street addresses are not geocoded.

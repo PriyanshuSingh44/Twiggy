@@ -43,8 +43,8 @@ Keep that terminal running. In another terminal in the same folder run `uv run s
 ## 3. Verify the ordering flow
 
 1. Select **Create account**. Use a test email, a password of at least eight characters, Bengaluru, a test street address, veg, peanut allergy and a ₹300 budget. Use fictional personal details for demos.
-2. Try “Spicy veg under ₹300 in 30 minutes” at the demo time. Expand the tool trace. Review the basket, ETA, total and address.
-3. Type “yes but make it two”. If the total exceeds the limit, approve the extra spend. Review the new preview, then click **Confirm**. An approval to exceed a limit only leads to another review.
+2. Try “Spicy veg under ₹300 in 30 minutes” at the demo time. Expand the tool trace and add a dish. Use **Show more options** to search and select several dishes from the same restaurant. The basket updates without placing an order.
+3. Keep chatting to adjust the basket, then click **Review and place order** to see the total, ETA and address. If the total exceeds the limit, approve the extra spend; that only leads to another review. Click **Confirm** to place the order.
 4. Open **Orders**. For live status, clear `SIM_TIME`, set `SIM_SPEED=30`, run `docker compose up -d` and place a fresh order. Orders placed under the frozen clock can appear delivered when the clock changes.
 5. Run the automated checks below with the demo clock set, the local parser enabled and the services running.
 

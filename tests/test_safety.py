@@ -177,3 +177,28 @@ def test_auth(client):
         == "jain"
     )
     assert client.post("/api/eval/token", json=dict(p, city="unknown")).status_code == 422
+
+
+def test_mixed_basket_is_atomic_and_uses_slowest_eta(api):
+    a = api(budget=5000)
+    restaurants = a("search_restaurants")["restaurants"]
+    first, second = [r["dishes"][0] for r in restaurants if r["is_open"] and r["dishes"]][:2]
+    args = dict(dish_id=first["id"], combine_restaurants=True)
+    assert a("add_to_cart", **args, additional_ids=[second["id"], "D0002"])["code"] == "DIET"
+    assert a("view_cart")["items"] == []
+    cart = a("add_to_cart", **args, additional_ids=[second["id"]])
+    assert len(cart["items"]) == 2
+    preview = a("preview_order")
+    assert preview["total"] == first["price"] + second["price"]
+    assert preview["eta_minutes"] == max(first["eta_minutes"], second["eta_minutes"])
+    assert a("place_order", confirmation_id=preview["confirmation_id"])["order_id"]
+
+
+def test_rasmalai_search_explains_profile_exclusions(api):
+    blocked = api(allergens=["peanut"])("search_restaurants", query="rasmalai")
+    assert not blocked["restaurants"]
+    assert blocked["hidden_reasons"]["ALLERGEN"] > 0
+    assert api()("search_restaurants", query="rasmalai")["restaurants"]
+    assert not api(allergens=["peanut"])("search_restaurants", query="not-on-the-menu")[
+        "hidden_reasons"
+    ]

@@ -3,6 +3,7 @@ import os
 
 import httpx
 import streamlit as st
+from browser_session import forget_session
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -36,17 +37,21 @@ def headers():
     return {"Authorization": "Bearer " + st.session_state.get("token", "")}
 
 
+@st.cache_resource(scope="session", on_release=lambda client: client.close())
+def connection():
+    return httpx.Client(timeout=15)
+
+
 def api(path, body=None, method=None):
     try:
-        r = httpx.request(
+        r = connection().request(
             method or ("POST" if body is not None else "GET"),
             base + path,
             headers=headers(),
             json=body,
-            timeout=15,
         )
         if r.status_code == 401 and st.session_state.get("token"):
-            st.session_state.clear()
+            forget_session()
             st.rerun()
         if r.is_error:
             st.error(error_message(r))
@@ -57,12 +62,19 @@ def api(path, body=None, method=None):
         st.stop()
 
 
-def chat(text, dish_id=None):
-    with httpx.stream(
+def chat(text, dish_id=None, *, voice=False):
+    with connection().stream(
         "POST",
         base + "chat",
         headers=headers(),
-        json=dict(text=text, session_id=st.session_state.get("sid"), dish_id=dish_id, cards=True),
+        json=dict(
+            text=text,
+            session_id=st.session_state.get("sid"),
+            dish_id=dish_id,
+            cards=True,
+            defer_checkout=True,
+            voice=voice,
+        ),
         timeout=150,
     ) as r:
         r.raise_for_status()

@@ -40,6 +40,7 @@ class Dish(BaseModel):
 
 class Menu(BaseModel):
     restaurant_id: str
+    distance_km: float
     name: str
     cuisine: str
     is_open: bool
@@ -56,6 +57,7 @@ class Result(BaseModel):
     suggestion: str | None = None
     restaurants: list[Menu] | None = None
     restaurant_id: str | None = None
+    distance_km: float | None = None
     name: str | None = None
     cuisine: str | None = None
     is_open: bool | None = None
@@ -113,8 +115,10 @@ def add_to_cart(
     replace_cart: bool = False,
     exclude_allergens: list[str] | None = None,
     diet: Diet | None = None,
+    combine_restaurants: bool = False,
+    additional_ids: list[str] | None = None,
 ) -> Result:
-    """Add or set quantity. Set zero removes. Only replace another restaurant after agreement."""
+    """Add dishes together at the same quantity. Opt into mixed restaurants explicitly. Set zero removes one dish."""
     return call("add_to_cart", locals())
 
 

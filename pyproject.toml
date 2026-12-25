@@ -2,7 +2,7 @@
 name="twiggy-genie"
 version="0.1.0"
 requires-python=">=3.12,<3.13"
-dependencies=["fastapi","uvicorn","mcp>=1.23,<2","pydantic[email]>=2","sqlalchemy","alembic","psycopg[binary]","argon2-cffi","langgraph","langchain-openai","streamlit","httpx","python-dotenv","pytest","ruff","mypy"]
+dependencies=["fastapi","uvicorn","mcp>=1.23,<2","pydantic[email]>=2","sqlalchemy","alembic","psycopg[binary]","argon2-cffi","langgraph","langchain-openai","streamlit","httpx","python-dotenv","cryptography","pytest","ruff","mypy"]
 [tool.pytest.ini_options]
 pythonpath=["."]
 [tool.mypy]

@@ -14,10 +14,11 @@ def main():
     c.headers["Authorization"] = "Bearer " + token
     sid = None
 
-    def send(text, kind, dish_id=None):
+    def send(text, kind, dish_id=None, web=False):
         nonlocal sid
         res = c.post(
-            "/api/chat", json=dict(text=text, session_id=sid, dish_id=dish_id)
+            "/api/chat",
+            json=dict(text=text, session_id=sid, dish_id=dish_id, defer_checkout=web, voice=web),
         ).raise_for_status()
         event = json.loads(res.text.strip().splitlines()[-1][6:])
         sid = event["session_id"]
@@ -25,6 +26,19 @@ def main():
         assert answer["kind"] == kind, answer
         return answer
 
+    restaurants = c.post("/api/search_restaurants", json={"query": "rasmalai"}).json()[
+        "restaurants"
+    ]
+    nearest = min((r for r in restaurants if r["is_open"]), key=lambda r: r["distance_km"])
+    for prompt in ["get me a rasmali form the closest restorant", "the closest one"]:
+        if prompt.startswith("the"):
+            send("show me rasmalai", "choices", web=True)
+        result = send(prompt, "preview", web=True)
+        assert nearest["name"] in result["text"]
+        assert c.get("/api/cart").json()["items"][0]["restaurant_id"] == nearest["restaurant_id"]
+        assert not c.get("/api/orders").json()
+        send("remove it", "empty")
+        sid = None
     send("something nice", "clarify")
     send("spicy veg under 300 in 30 minutes, no peanuts", "preview")
     assert send("yes but make it two", "approval")["code"] == "BUDGET_EXCEEDED"
@@ -39,7 +53,7 @@ def main():
     assert len(c.get("/api/orders").json()) == 1
     send("remove it", "empty")
     send("spicy veg under 300 in 30 minutes, no peanuts", "preview")
-    send("yes", "placed")
+    send("Yes, please place my order!", "placed")
     send("cancel", "approval")
     send("yes", "cancelled")
     send("chicken", "unavailable")
@@ -83,6 +97,9 @@ def main():
     assert fallback["count"] and not c.get("/api/cart").json()["items"]
     send("yes", "clarify")
     send("Add", "preview", fallback["dishes"][0]["id"])
+    assert len(c.get("/api/orders").json()) == 2
+    send("confirm the order?", "clarify")
+    send("please confirm my order", "preview")
     assert len(c.get("/api/orders").json()) == 2
     print("Chat checks passed")
 
